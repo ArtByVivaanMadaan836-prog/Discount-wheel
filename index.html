@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Spin & Win</title>
+<style>
+body{
+text-align:center;
+font-family:Arial;
+margin-top:100px;
+background:#f4f4f4;
+}
+#wheel{
+width:200px;
+height:200px;
+border-radius:50%;
+background:conic-gradient(
+#ff4d4d 0deg 120deg,
+#4dff88 120deg 240deg,
+#4da6ff 240deg 360deg
+);
+margin:auto;
+transition:transform 3s ease-out;
+}
+button{
+margin-top:20px;
+padding:10px 20px;
+font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🎁 Spin & Win Discount</h2>
+
+<div id="wheel"></div>
+
+<button onclick="spin()">SPIN</button>
+
+<p id="result"></p>
+
+<script>
+let spun = false;
+
+function spin(){
+
+if(localStorage.getItem("vivaan_spin")){
+document.getElementById("result").innerHTML =
+"You already used your spin!";
+return;
+}
+
+let wheel = document.getElementById("wheel");
+let randomDeg = Math.floor(Math.random()*360)+720;
+
+wheel.style.transform = "rotate("+randomDeg+"deg)";
+
+let discounts=["5% OFF","10% OFF","15% OFF"];
+let win = discounts[Math.floor(Math.random()*discounts.length)];
+
+setTimeout(()=>{
+document.getElementById("result").innerHTML =
+"Congrats! You won "+win;
+localStorage.setItem("vivaan_spin","yes");
+},3000);
+
+}
+</script>
+
+</body>
+</html>
